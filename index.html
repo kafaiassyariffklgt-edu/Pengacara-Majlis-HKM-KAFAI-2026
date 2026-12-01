@@ -21,9 +21,20 @@
     </div>
   </div>
   <div class="alat" role="group" aria-label="Alat paparan">
-    <button type="button" id="kecil" title="Kecilkan teks" aria-label="Kecilkan teks">A−</button>
-    <button type="button" id="besar" title="Besarkan teks" aria-label="Besarkan teks">A+</button>
-    <button type="button" id="cetak" title="Cetak skrip penuh (Ctrl+P)">Cetak</button>
+    <div class="zoom" role="group" aria-label="Zoom teks">
+      <button type="button" id="zoom-kecil" title="Kecilkan teks" aria-label="Kecilkan teks">−</button>
+      <button type="button" id="zoom-nilai" class="nilai" title="Set semula zoom kepada 100%" aria-label="Tetapkan semula zoom kepada 100 peratus">100%</button>
+      <button type="button" id="zoom-besar" title="Besarkan teks" aria-label="Besarkan teks">+</button>
+    </div>
+    <button type="button" id="edit" class="ikon" title="Sunting teks" aria-label="Sunting teks" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
+    <button type="button" id="bersih" class="ikon" title="Paparan bersih" aria-label="Paparan bersih" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button type="button" id="cetak" class="ikon" title="Cetak skrip penuh (Ctrl+P)" aria-label="Cetak skrip penuh">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    </button>
   </div>
 </header>
 
@@ -41,10 +52,21 @@
 
 <footer class="kaki">
   <span id="info-data"></span>
-  <span class="petunjuk">← → tukar item · Ctrl/Cmd + P cetak</span>
+  <span class="petunjuk">← → tukar item · Ctrl/Cmd + P cetak · Esc paparan bersih</span>
 </footer>
+
+<div class="bar-edit" id="bar-edit" role="toolbar" aria-label="Alat suntingan" hidden>
+  <span class="status" id="edit-status">Mod suntingan</span>
+  <button type="button" id="edit-simpan" class="simpan">Simpan</button>
+  <button type="button" id="edit-muat-turun">Muat turun JSON</button>
+  <button type="button" id="edit-set-semula" class="bahaya">Set semula</button>
+  <button type="button" id="edit-selesai">Selesai</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="data/skrip.js"></script>
 <script src="js/skrip.js"></script>
+<script src="js/edit.js"></script>
 </body>
 </html>

@@ -17,6 +17,7 @@ Sistem kecil (vanilla HTML/CSS/JS) untuk membaca, menyunting dan mencetak **skri
 index.html            Paparan utama
 css/skrip.css         Gaya + gaya cetak
 js/skrip.js           Enjin paparan (tidak perlu diubah)
+js/edit.js            Mod suntingan + simpan/eksport (GitHub Pages)
 data/skrip.json       SUMBER TEKS — edit fail ini
 data/skrip.js         Dijana automatik daripada skrip.json
 scripts/bina-data.mjs Penjana json -> js
@@ -93,11 +94,25 @@ Susunan kategori mengekalkan urutan cue slaid sedia ada (Muka PDF 34–38). Jika
 
 ## Paparan
 
-- **A− / A+** — ubah saiz teks (disimpan dalam pelayar).
-- **Cetak** atau `Ctrl/Cmd + P` — cetak keseluruhan skrip; navigasi tidak dicetak.
+- **− 100% +** — zoom teks dari **20% hingga 800%** (langkah 10%). Klik nilai peratus untuk set semula ke 100%. Tetapan disimpan dalam pelayar.
+- **Ikon bingkai** — mod **paparan bersih**: sembunyikan senarai sisi dan kaki, lebarkan ruang bacaan. Tekan `Esc` untuk keluar.
+- **Ikon pencetak** atau `Ctrl/Cmd + P` — cetak keseluruhan skrip; navigasi dan alat suntingan tidak dicetak.
 - `←` / `→` — item sebelum / selepas.
 - Kotak carian — tapis item mengikut tajuk atau nama; `Enter` melompat ke padanan pertama.
 - Pautan mendalam: `index.html#item-16`.
+
+## Sunting teks terus dalam pelayar
+
+Klik **ikon pensel** untuk masuk mod suntingan. Semua teks skrip (tajuk item, masa, slaid, ucapan, arahan pentas, senarai dan jadual) boleh diklik dan diubah terus.
+
+- **Simpan** (atau `Ctrl/Cmd + S`) — simpan suntingan dalam `localStorage` pelayar. Suntingan kekal selepas muat semula pada peranti/pelayar yang sama.
+- **Muat turun JSON** — muat turun `skrip.json` yang telah dikemas kini. Ganti `data/skrip.json` dengan fail ini, kemudian jalankan `push.bat` untuk menerbitkan perubahan kepada semua pelawat GitHub Pages.
+- **Set semula** — buang semua suntingan tempatan dan kembali kepada teks asal.
+- **Selesai** — simpan dan keluar daripada mod suntingan.
+
+> **Penting:** butang **Simpan** menyimpan pada pelayar anda sahaja (fungsi statik GitHub Pages tidak boleh menulis fail pelayan). Untuk menjadikan suntingan kekal kepada semua orang, gunakan **Muat turun JSON** dan push semula ke repo. Selepas menggantikan `data/skrip.json`, jalankan `start.bat` atau `node scripts/bina-data.mjs` untuk menjana semula `data/skrip.js`.
+
+Teks yang disunting disimpan sebagai HTML ringkas (tebal, condong, kod, garis baru) dan ditukar kembali kepada format `data/skrip.json` semasa eksport. Tampal (paste) sentiasa dimasukkan sebagai teks biasa.
 
 ## Push ke GitHub
 
