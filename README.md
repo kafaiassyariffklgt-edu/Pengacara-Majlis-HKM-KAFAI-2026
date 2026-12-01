@@ -94,7 +94,7 @@ Susunan kategori mengekalkan urutan cue slaid sedia ada (Muka PDF 34–38). Jika
 
 ## Paparan
 
-- **− 100% +** — zoom teks dari **20% hingga 800%** (langkah 10%). Klik nilai peratus untuk set semula ke 100%. Tetapan disimpan dalam pelayar.
+- **− 100% +** — zoom teks dari **20% hingga 800%** (langkah 10%). Tekan dan tahan butang `−` / `+` untuk melompat dengan pantas. Klik nilai peratus untuk set semula ke 100%. Tetapan disimpan dalam pelayar.
 - **Ikon bingkai** — mod **paparan bersih**: sembunyikan senarai sisi dan kaki, lebarkan ruang bacaan. Tekan `Esc` untuk keluar.
 - **Ikon pencetak** atau `Ctrl/Cmd + P` — cetak keseluruhan skrip; navigasi dan alat suntingan tidak dicetak.
 - `←` / `→` — item sebelum / selepas.
@@ -111,6 +111,8 @@ Klik **ikon pensel** untuk masuk mod suntingan. Semua teks skrip (tajuk item, ma
 - **Selesai** — simpan dan keluar daripada mod suntingan.
 
 > **Penting:** butang **Simpan** menyimpan pada pelayar anda sahaja (fungsi statik GitHub Pages tidak boleh menulis fail pelayan). Untuk menjadikan suntingan kekal kepada semua orang, gunakan **Muat turun JSON** dan push semula ke repo. Selepas menggantikan `data/skrip.json`, jalankan `start.bat` atau `node scripts/bina-data.mjs` untuk menjana semula `data/skrip.js`.
+
+Selepas berjaya push, anda boleh klik **Set semula** untuk membersihkan suntingan tempatan. Teks yang telah diterbitkan kekal kerana ia sudah tersimpan dalam `data/skrip.json`.
 
 Teks yang disunting disimpan sebagai HTML ringkas (tebal, condong, kod, garis baru) dan ditukar kembali kepada format `data/skrip.json` semasa eksport. Tampal (paste) sentiasa dimasukkan sebagai teks biasa.
 

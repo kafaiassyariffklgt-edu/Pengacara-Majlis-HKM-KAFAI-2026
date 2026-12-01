@@ -451,7 +451,11 @@ body.mod-bersih .segmen {
   margin: 0;
 }
 body.mod-bersih .segmen + .segmen { border-top: 1px solid var(--line); }
-body.mod-bersih .bar { background: rgba(242, 240, 234, 0.9); }
+body.mod-bersih .bar {
+  justify-content: flex-end;
+  background: rgba(242, 240, 234, 0.9);
+}
+body.mod-bersih .jenama { display: none; }
 
 /* ---------- mod suntingan ---------- */
 body.mod-edit [data-edit] {
@@ -568,7 +572,7 @@ body.mod-edit [data-edit]:focus {
   .bar-edit { bottom: 10px; gap: 4px; padding: 5px; border-radius: 10px; }
   .bar-edit .status { width: 100%; padding: 1px 4px 0; text-align: center; white-space: normal; }
   .bar-edit button { padding: 7px 9px; font-size: 0.72rem; }
-  .toast { bottom: 118px; }
+  .toast { top: 68px; bottom: auto; }
 }
 
 /* ---------- cetak ---------- */

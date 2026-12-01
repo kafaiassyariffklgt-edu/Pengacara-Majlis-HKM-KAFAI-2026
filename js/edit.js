@@ -166,6 +166,14 @@
         if (navTajuk) navTajuk.textContent = (h2.textContent || '').trim();
       }
 
+      var navMasa = nav.querySelector('.nav-masa');
+      if (navMasa) {
+        var cipMasa = s.querySelector('.cip-item.waktu');
+        var mc = (data.segmen[i] && data.segmen[i].mc) || '';
+        var masa = cipMasa ? (cipMasa.textContent || '').trim() : '';
+        navMasa.textContent = [masa, mc].filter(Boolean).join(' · ');
+      }
+
       nav._hayat = (
         (s.textContent || '') + ' ' +
         ((data.segmen[i] && data.segmen[i].mc) || '')
@@ -305,6 +313,8 @@
     document.body.classList.add('mod-edit');
     btnEdit.classList.add('aktif');
     btnEdit.setAttribute('aria-pressed', 'true');
+    btnEdit.setAttribute('aria-label', 'Selesai sunting dan simpan');
+    btnEdit.title = 'Selesai sunting dan simpan';
     bar.hidden = false;
 
     elemen.forEach(function (el) {
@@ -322,6 +332,8 @@
     document.body.classList.remove('mod-edit');
     btnEdit.classList.remove('aktif');
     btnEdit.setAttribute('aria-pressed', 'false');
+    btnEdit.setAttribute('aria-label', 'Sunting teks');
+    btnEdit.title = 'Sunting teks';
     bar.hidden = true;
 
     elemen.forEach(function (el) {
@@ -334,7 +346,14 @@
 
   function selesai() {
     if (!editAktif) return;
-    simpan();
+
+    if (!simpan()) {
+      if (!window.confirm('Suntingan tidak dapat disimpan pada pelayar ini. Keluar tanpa simpan?')) {
+        return;
+      }
+      kotor = false;
+    }
+
     keluarEdit();
     toast('Mod suntingan ditutup.');
   }

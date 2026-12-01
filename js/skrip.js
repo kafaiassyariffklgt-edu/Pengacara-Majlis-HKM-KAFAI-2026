@@ -297,9 +297,40 @@
     try { localStorage.setItem('skrip-zoom', String(zoom)); } catch (err) { /* abai */ }
   }
 
-  document.getElementById('zoom-kecil').addEventListener('click', function () { gunaZoom(zoom - ZOOM_LANGKAH); });
-  document.getElementById('zoom-besar').addEventListener('click', function () { gunaZoom(zoom + ZOOM_LANGKAH); });
+  var butangZoomKecil = document.getElementById('zoom-kecil');
+  var butangZoomBesar = document.getElementById('zoom-besar');
+
+  butangZoomKecil.addEventListener('click', function () { gunaZoom(zoom - ZOOM_LANGKAH); });
+  butangZoomBesar.addEventListener('click', function () { gunaZoom(zoom + ZOOM_LANGKAH); });
   document.getElementById('zoom-nilai').addEventListener('click', function () { gunaZoom(ZOOM_ASAL); });
+
+  /* Tekan dan tahan untuk melompat lebih jauh dengan pantas. */
+  function pegangZoom(butang, arah) {
+    var tunda = 0, ulang = 0;
+
+    function mula() {
+      tunda = window.setTimeout(function () {
+        ulang = window.setInterval(function () { gunaZoom(zoom + arah * ZOOM_LANGKAH); }, 55);
+      }, 420);
+    }
+
+    function tamat() {
+      window.clearTimeout(tunda);
+      window.clearInterval(ulang);
+    }
+
+    butang.addEventListener('pointerdown', function (e) {
+      if (e.button != null && e.button !== 0) return;
+      mula();
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+      butang.addEventListener(ev, tamat);
+    });
+    butang.addEventListener('blur', tamat);
+  }
+
+  pegangZoom(butangZoomKecil, -1);
+  pegangZoom(butangZoomBesar, 1);
   document.getElementById('cetak').addEventListener('click', function () { window.print(); });
 
   /* ---------- paparan bersih ---------- */
