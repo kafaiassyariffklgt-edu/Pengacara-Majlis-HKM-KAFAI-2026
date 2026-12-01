@@ -1,0 +1,14 @@
+# Rahsia — jangan sekali-kali di-push
+.env
+
+# Arkib dan fail sementara
+*.zip
+*.7z
+Thumbs.db
+.DS_Store
+~$*
+
+# Kebergantungan dan cache
+node_modules/
+__pycache__/
+*.pyc
