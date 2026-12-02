@@ -432,4 +432,12 @@
     e.preventDefault();
     e.returnValue = '';
   });
+
+  /* API untuk js/terbit.js — terbitkan suntingan terus ke GitHub. */
+  window.SKRIP_SUNTING = {
+    binaData: binaData,
+    simpan: simpan,
+    status: status,
+    toast: toast
+  };
 })();

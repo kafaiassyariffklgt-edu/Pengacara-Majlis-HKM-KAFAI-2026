@@ -18,7 +18,8 @@ index.html            Paparan utama
 css/skrip.css         Gaya + gaya cetak
 js/skrip.js           Enjin paparan (tidak perlu diubah)
 js/edit.js            Mod suntingan + simpan/eksport (GitHub Pages)
-data/skrip.json       SUMBER TEKS — edit fail ini
+js/terbit.js          Terbit terus ke GitHub melalui API
+data/skrip.json       SUMBER TEKS - edit fail ini
 data/skrip.js         Dijana automatik daripada skrip.json
 scripts/bina-data.mjs Penjana json -> js
 aset/                 Logo + favicon
@@ -105,14 +106,15 @@ Susunan kategori mengekalkan urutan cue slaid sedia ada (Muka PDF 34–38). Jika
 
 Klik **ikon pensel** untuk masuk mod suntingan. Semua teks skrip (tajuk item, masa, slaid, ucapan, arahan pentas, senarai dan jadual) boleh diklik dan diubah terus.
 
-- **Simpan** (atau `Ctrl/Cmd + S`) — simpan suntingan dalam `localStorage` pelayar. Suntingan kekal selepas muat semula pada peranti/pelayar yang sama.
-- **Muat turun JSON** — muat turun `skrip.json` yang telah dikemas kini. Ganti `data/skrip.json` dengan fail ini, kemudian jalankan `push.bat` untuk menerbitkan perubahan kepada semua pelawat GitHub Pages.
-- **Set semula** — buang semua suntingan tempatan dan kembali kepada teks asal.
-- **Selesai** — simpan dan keluar daripada mod suntingan.
+- **Simpan** (atau `Ctrl/Cmd + S`) - simpan suntingan dalam `localStorage` pelayar. Suntingan kekal selepas muat semula pada peranti/pelayar yang sama.
+- **Terbit ke GitHub** - hantar terus suntingan ke `data/skrip.json` dan `data/skrip.js` melalui API GitHub. Laman GitHub Pages dikemas kini dalam ~1 minit. Perlu token dengan kebenaran **Contents: Read and write**; token disimpan dalam pelayar sahaja jika kotak "Ingat token" ditanda. Cara ini tidak memerlukan Git atau `push.bat`.
+- **Muat turun JSON** - muat turun `skrip.json` yang telah dikemas kini. Ganti `data/skrip.json` dengan fail ini, kemudian jalankan `push.bat` untuk menerbitkan perubahan kepada semua pelawat GitHub Pages.
+- **Set semula** - buang semua suntingan tempatan dan kembali kepada teks asal.
+- **Selesai** - simpan dan keluar daripada mod suntingan.
 
-> **Penting:** butang **Simpan** menyimpan pada pelayar anda sahaja (fungsi statik GitHub Pages tidak boleh menulis fail pelayan). Untuk menjadikan suntingan kekal kepada semua orang, gunakan **Muat turun JSON** dan push semula ke repo. Selepas menggantikan `data/skrip.json`, jalankan `start.bat` atau `node scripts/bina-data.mjs` untuk menjana semula `data/skrip.js`.
+> **Penting:** butang **Simpan** menyimpan pada pelayar anda sahaja. Untuk menjadikan suntingan kekal kepada semua orang, gunakan **Terbit ke GitHub** (paling mudah) atau **Muat turun JSON** dan push semula ke repo.
 
-Selepas berjaya push, anda boleh klik **Set semula** untuk membersihkan suntingan tempatan. Teks yang telah diterbitkan kekal kerana ia sudah tersimpan dalam `data/skrip.json`.
+Selepas berjaya menerbitkan, tunggu ~1 minit, kemudian muat semula laman. Anda boleh klik **Set semula** untuk membersihkan suntingan tempatan; teks yang telah diterbitkan kekal kerana ia sudah tersimpan dalam `data/skrip.json`.
 
 Teks yang disunting disimpan sebagai HTML ringkas (tebal, condong, kod, garis baru) dan ditukar kembali kepada format `data/skrip.json` semasa eksport. Tampal (paste) sentiasa dimasukkan sebagai teks biasa.
 

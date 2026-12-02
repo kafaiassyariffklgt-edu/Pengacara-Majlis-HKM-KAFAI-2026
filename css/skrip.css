@@ -479,6 +479,7 @@ body.mod-edit [data-edit]:focus {
   bottom: 14px;
   z-index: 60;
   transform: translateX(-50%);
+  width: max-content;
   max-width: calc(100vw - 20px);
   display: flex;
   align-items: center;
@@ -517,6 +518,99 @@ body.mod-edit [data-edit]:focus {
 }
 .bar-edit button.simpan:hover { background: #ffdd85; }
 .bar-edit button.bahaya { color: #ffb4a8; }
+.bar-edit button.terbit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.bar-edit button.terbit:hover { background: #0b4a3e; }
+.bar-edit button.terbit:disabled { opacity: 0.6; cursor: progress; }
+
+/* ---------- modal terbit ke GitHub ---------- */
+.terbit-latar {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 19, 17, 0.5);
+}
+.terbit-modal {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 14px;
+  width: min(540px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  text-align: left;
+}
+.terbit-modal h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.terbit-modal p { margin: 0; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+.terbit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  margin-top: 14px;
+}
+.terbit-medan { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.terbit-medan.lebar { grid-column: 1 / -1; }
+.terbit-medan span { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+.terbit-medan input {
+  font: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.terbit-medan input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.terbit-semak {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.terbit-status {
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.terbit-status.ralat { color: #b03a2e; }
+.terbit-status.ok { color: var(--accent); font-weight: 600; }
+.terbit-status a { color: inherit; }
+.terbit-aksi { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.terbit-aksi button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.terbit-aksi button.utama {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.terbit-aksi button:disabled { opacity: 0.6; cursor: progress; }
+
+@media (max-width: 640px) {
+  .terbit-grid { grid-template-columns: 1fr; }
+}
 
 .toast {
   position: fixed;
@@ -580,7 +674,7 @@ body.mod-edit [data-edit]:focus {
   :root { --saiz: 11pt; }
   html { font-size: 11pt !important; }
   html, body { background: #fff; color: #000; }
-  .bar-edit, .toast { display: none !important; }
+  .bar-edit, .toast, .terbit-latar { display: none !important; }
   body.mod-edit [data-edit] { background: transparent !important; box-shadow: none !important; }
   .bar, .sisi, .kaki, .skip { display: none !important; }
   .bingkai { display: block; max-width: none; padding: 0; }
